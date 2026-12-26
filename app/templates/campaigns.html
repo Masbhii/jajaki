@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Kampanye &amp; Antrean Kirim — Jajaki{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Buat Kampanye &amp; Template Pesan</h2>
+  <form method="post" action="/campaigns">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="row" style="margin-bottom:0.75rem;">
+      <div class="field" style="flex:1;min-width:220px;">
+        <label for="c-name">Nama kampanye</label>
+        <input id="c-name" name="name" type="text" required placeholder="Misal: Kafe Bandung Q1">
+      </div>
+      <div class="field" style="flex:1;min-width:220px;">
+        <label for="c-subject">Template subjek (variabel: $nama, $kota)</label>
+        <input id="c-subject" name="subject_template" type="text" required value="Perkenalan untuk $nama">
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:0.75rem;">
+      <div class="field" style="flex:1;min-width:220px;">
+        <label for="c-sender">Identitas pengirim (wajib)</label>
+        <input id="c-sender" name="sender_identity" type="text" required placeholder="Nama &amp; perusahaan Anda">
+      </div>
+      <div class="field" style="flex:1;min-width:220px;">
+        <label for="c-reason">Alasan menghubungi (wajib)</label>
+        <input id="c-reason" name="contact_reason" type="text" required placeholder="Misal: Menawarkan sistem inventori kafe">
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0.75rem;">
+      <label for="c-body">Badan pesan (baris opt-out STOP ditambahkan otomatis)</label>
+      <textarea id="c-body" name="body_template" rows="4" required style="font:inherit;padding:0.5rem;border:1px solid var(--border);border-radius:4px;">Halo tim $nama di $kota,</textarea>
+    </div>
+    <button type="submit">Simpan kampanye dan lihat pratinjau</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Daftar Kampanye</h2>
+  {% if campaigns %}
+  <table>
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Subjek</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for camp in campaigns %}
+      <tr>
+        <td>{{ camp.name }}</td>
+        <td>{{ camp.subject_template or "-" }}</td>
+        <td class="row">
+          <form method="post" action="/campaigns/{{ camp.id }}/drafts" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit">Buat draft massal</button>
+          </form>
+          <form method="post" action="/campaigns/{{ camp.id }}/approve-all" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit">Setujui semua draft</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">Belum ada kampanye. Buat kampanye di atas untuk mulai menyusun draft email.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Antrean Pesan (Outbox)</h2>
+  {% if messages %}
+  <table>
+    <thead>
+      <tr>
+        <th>Kampanye</th>
+        <th>Tujuan</th>
+        <th>Subjek</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for msg in messages %}
+      <tr>
+        <td>{{ msg.campaign }}</td>
+        <td>{{ msg.to_address }}</td>
+        <td>{{ msg.subject }}</td>
+        <td><span class="status">{{ msg.status }}</span>{% if msg.error %}<div class="muted">{{ msg.error }}</div>{% endif %}</td>
+        <td class="row">
+          {% if msg.status == "draft" %}
+            <form method="post" action="/outbox/{{ msg.id }}/approve" style="margin:0;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit">Setujui pesan</button>
+            </form>
+          {% elif msg.status == "failed" %}
+            <form method="post" action="/outbox/{{ msg.id }}/retry" style="margin:0;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit">Kirim ulang pesan</button>
+            </form>
+          {% endif %}
+          <form method="post" action="/suppressions" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="address" value="{{ msg.to_address }}">
+            <input type="hidden" name="reason" value="Balas STOP">
+            <input type="hidden" name="channel" value="email">
+            <button type="submit">Tandai balas STOP</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">Antrean kirim masih kosong.</p>
+  {% endif %}
+</section>
+{% endblock %}

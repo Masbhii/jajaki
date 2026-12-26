@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Jajaki{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Status Sistem</h2>
+  {% if db_ok %}
+    <p><span class="status status-ok">Sistem siap digunakan</span></p>
+    <p class="muted">Koneksi database aktif. Batas kirim harian default: {{ daily_send_cap }} email per 24 jam.</p>
+  {% else %}
+    <p><span class="status status-err">Database tidak dapat diakses</span></p>
+    <p class="muted">Periksa koneksi PostgreSQL pada konfigurasi <code>DATABASE_URL</code>.</p>
+  {% endif %}
+  {% if demo_mode %}
+    <p class="muted">Mode demo aktif: pengiriman email dinonaktifkan.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Ringkasan Antrean Outreach</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Draft</th>
+        <th>Disetujui</th>
+        <th>Terkirim</th>
+        <th>Dibalas</th>
+        <th>Unknown</th>
+        <th>Gagal</th>
+        <th>Daftar STOP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ counts.draft }}</td>
+        <td>{{ counts.approved }}</td>
+        <td>{{ counts.sent }}</td>
+        <td>{{ counts.replied }}</td>
+        <td>{{ counts.unknown }}</td>
+        <td>{{ counts.failed }}</td>
+        <td>{{ counts.suppressions }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

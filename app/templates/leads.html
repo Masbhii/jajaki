@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar Prospek — Jajaki{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Impor Prospek</h2>
+  <div class="row">
+    <form method="post" action="/imports/osm" class="row">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="field">
+        <label for="osm-area">Area (preset atau bbox)</label>
+        <select id="osm-area" name="area">
+          {% for preset in presets %}
+            <option value="{{ preset }}">{{ preset }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="osm-cat">Kategori OSM</label>
+        <input id="osm-cat" name="category" type="text" value="amenity=cafe" required>
+      </div>
+      <button type="submit">Impor dari OpenStreetMap</button>
+    </form>
+  </div>
+  <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0;">
+  <form method="post" action="/imports/csv" enctype="multipart/form-data" class="row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="csv-file">File CSV (maks. 2 MB, delimiter koma atau titik koma)</label>
+      <input id="csv-file" name="file" type="file" accept=".csv,text/csv" required>
+    </div>
+    <button type="submit">Unggah dan impor CSV</button>
+  </form>
+  <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0;">
+  <div class="row">
+    <form method="post" action="/imports/places" class="row">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="field">
+        <label for="places-q">Google Places API (Powered by Google)</label>
+        <input id="places-q" name="query" type="text" placeholder="Contoh: kafe bandung braga" required>
+      </div>
+      <button type="submit">Impor dari Places API</button>
+    </form>
+    <form method="post" action="/imports/gmaps" class="row">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="field">
+        <label for="gmaps-q">Scraper Google Maps (1 halaman)</label>
+        <input id="gmaps-q" name="query" type="text" placeholder="Contoh: bengkel depok" required>
+      </div>
+      <button type="submit">Ambil dari Google Maps</button>
+    </form>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Daftar Prospek</h2>
+  <form method="get" action="/leads" class="row" style="margin-bottom:1rem;">
+    <div class="field">
+      <label for="q">Cari nama, email, kota, atau kategori</label>
+      <input id="q" name="q" type="search" value="{{ q }}" placeholder="Contoh: kopi, bandung">
+    </div>
+    <button type="submit">Cari prospek</button>
+  </form>
+
+  {% if leads %}
+  <table>
+    <thead>
+      <tr>
+        <th>Nama Usaha</th>
+        <th>Sumber</th>
+        <th>Kota</th>
+        <th>Email</th>
+        <th>Telepon</th>
+        <th>Website</th>
+        <th>Skala</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for lead in leads %}
+      <tr>
+        <td>{{ lead.name }}</td>
+        <td>{{ lead.source }}</td>
+        <td>{{ lead.city or "-" }}</td>
+        <td>{{ lead.email or "-" }}</td>
+        <td>{{ lead.phone or "-" }}</td>
+        <td>{{ lead.website or "-" }}</td>
+        <td>
+          {% if lead.employees %}
+            {{ lead.size_bucket or "-" }} ({{ lead.employees }} karyawan)
+          {% elif lead.size_bucket %}
+            {{ lead.size_bucket }} (perkiraan)
+          {% else %}
+            belum diketahui (perkiraan)
+          {% endif %}
+        </td>
+        <td class="row">
+          {% if lead.website %}
+            <form method="post" action="/leads/{{ lead.id }}/enrich" style="margin:0;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit">Ambil email</button>
+            </form>
+          {% endif %}
+          {% if lead.source == "places" %}
+            <form method="post" action="/leads/{{ lead.id }}/refresh" style="margin:0;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit">Segarkan</button>
+            </form>
+          {% endif %}
+          {% if lead.wa_number %}
+            <a href="/leads/{{ lead.id }}/wa-link">Buka WhatsApp</a>
+          {% endif %}
+          {% if not lead.website and lead.source != "places" and not lead.wa_number %}
+            <span class="muted">-</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if next_cursor %}
+    <p style="margin-top:1rem;">
+      <a href="/leads?after={{ next_cursor }}&size={{ size }}{% if q %}&q={{ q | urlencode }}{% endif %}">Muat halaman berikutnya</a>
+    </p>
+  {% endif %}
+  {% else %}
+    <p class="muted">Belum ada prospek yang cocok. Impor dari OpenStreetMap atau unggah file CSV untuk mulai.</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block footer %}
+Data peta &copy; OpenStreetMap contributors (ODbL). Data Google Places: Powered by Google.
+{% endblock %}

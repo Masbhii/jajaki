@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Jajaki{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --ok-bg: #dafbe1;
+      --ok-text: #116329;
+      --err-bg: #ffebe9;
+      --err-text: #82071e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 1rem;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 1040px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .status {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .status-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .status-err { background: var(--err-bg); color: var(--err-text); }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--bg); font-weight: 600; }
+    input, select, button {
+      font: inherit;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    button {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; }
+    footer {
+      max-width: 1040px;
+      margin: 0 auto 2rem;
+      padding: 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jajaki — Pencari Prospek B2B &amp; Antrean Outreach</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/leads">Prospek</a>
+      <a href="/campaigns">Kampanye</a>
+      <a href="/suppressions">Daftar STOP</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    {% block footer %}{% endblock %}
+  </footer>
+</body>
+</html>

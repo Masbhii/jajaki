@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar STOP — Jajaki{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Tambah ke Daftar STOP (Suppression)</h2>
+  <form method="post" action="/suppressions" class="row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field" style="flex:1;min-width:220px;">
+      <label for="s-address">Alamat email atau nomor WhatsApp</label>
+      <input id="s-address" name="address" type="text" required placeholder="info@contoh.id atau 0812...">
+    </div>
+    <div class="field">
+      <label for="s-channel">Kanal</label>
+      <select id="s-channel" name="channel">
+        <option value="email">Email</option>
+        <option value="whatsapp">WhatsApp</option>
+      </select>
+    </div>
+    <div class="field" style="flex:1;min-width:180px;">
+      <label for="s-reason">Alasan</label>
+      <input id="s-reason" name="reason" type="text" value="STOP" required>
+    </div>
+    <button type="submit">Tambahkan ke daftar STOP</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Alamat &amp; Nomor Tersuppress</h2>
+  {% if suppressions %}
+  <table>
+    <thead>
+      <tr>
+        <th>Alamat / Nomor</th>
+        <th>Kanal</th>
+        <th>Alasan</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in suppressions %}
+      <tr>
+        <td>{{ item.address }}</td>
+        <td>{{ item.channel }}</td>
+        <td>{{ item.reason }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">Daftar STOP masih kosong.</p>
+  {% endif %}
+</section>
+{% endblock %}

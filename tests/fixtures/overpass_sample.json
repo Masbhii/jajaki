@@ -1,0 +1,591 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T14:14:37Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 3797908134,
+      "lat": -6.9183143,
+      "lon": 107.6143286,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "ice_cream",
+        "name": "Kabut Salju"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4320607780,
+      "lat": -6.917453,
+      "lon": 107.6132859,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:housenumber": "11",
+        "addr:street": "Jl. Sumatera",
+        "amenity": "cafe",
+        "cuisine": "regional",
+        "name": "Bober"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4320639466,
+      "lat": -6.9164146,
+      "lon": 107.6138316,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:housenumber": "28",
+        "addr:street": "Jl. Sumatera",
+        "amenity": "cafe",
+        "cuisine": "cafe",
+        "name": "Brusselsspring"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4320643325,
+      "lat": -6.916593,
+      "lon": 107.6138143,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:housenumber": "28",
+        "addr:street": "Jalan Sumatra",
+        "amenity": "cafe",
+        "name": "Soleluna"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4320928124,
+      "lat": -6.9160557,
+      "lon": 107.6091519,
+      "tags": {
+        "addr:city": "Bandung, Jawa Barat",
+        "addr:housenumber": "90",
+        "addr:street": "Jl. Braga",
+        "amenity": "cafe",
+        "name": "Wiki Koffie"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4326876027,
+      "lat": -6.9204024,
+      "lon": 107.6130499,
+      "tags": {
+        "addr:city": "Kebon Pisang, Bandung, Jawa Barat",
+        "addr:housenumber": "30",
+        "addr:street": "Jalan Naripan",
+        "amenity": "cafe",
+        "name": "Uncle's Storage"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4365960649,
+      "lat": -6.9169485,
+      "lon": 107.6091118,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:housenumber": "99-101",
+        "addr:postcode": "40111",
+        "addr:street": "Jalan Braga",
+        "amenity": "cafe",
+        "branch": "Braga City Walk",
+        "brand": "Starbucks",
+        "brand:wikidata": "Q37158",
+        "cuisine": "coffee_shop",
+        "name": "Starbucks",
+        "official_name": "Starbucks Coffee",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4936436721,
+      "lat": -6.9186286,
+      "lon": 107.6141221,
+      "tags": {
+        "addr:housenumber": "No. 7",
+        "addr:street": "Jalan Veteran",
+        "amenity": "cafe",
+        "internet_access": "wlan",
+        "name": "Brussels Spring"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5803815453,
+      "lat": -6.9174934,
+      "lon": 107.6092599,
+      "tags": {
+        "addr:housenumber": "11",
+        "addr:street": "Jalan Braga",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "contact:instagram": "kopitokodjawa",
+        "indoor_seating": "yes",
+        "name": "Kopi Toko Djawa",
+        "takeaway": "only"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5803815655,
+      "lat": -6.9171923,
+      "lon": 107.6093407,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Art"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5803824053,
+      "lat": -6.9169517,
+      "lon": 107.6089282,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Chatime",
+        "brand:wikidata": "Q16829306",
+        "cuisine": "bubble_tea",
+        "name": "Chatime",
+        "shop": "tea",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9944377821,
+      "lat": -6.9182851,
+      "lon": 107.6094729,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Mixue Ice Cream & Tea",
+        "brand:en": "MIXUEBINGCHENG",
+        "brand:wikidata": "Q107406476",
+        "brand:wikipedia": "zh:蜜雪冰城",
+        "brand:zh": "蜜雪冰城",
+        "cuisine": "ice_cream;bubble_tea",
+        "name": "Mixue",
+        "name:en": "Mixue",
+        "name:zh": "蜜雪冰城",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11009504905,
+      "lat": -6.9161426,
+      "lon": 107.6101371,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Fork (24h)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991085618,
+      "lat": -6.9214217,
+      "lon": 107.6100741,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Korner"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991116447,
+      "lat": -6.917025,
+      "lon": 107.6083052,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Bean Spot"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991130867,
+      "lat": -6.9181992,
+      "lon": 107.6094452,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Bahagia Kopi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991132643,
+      "lat": -6.9172247,
+      "lon": 107.608607,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Janji Jiwa",
+        "brand:wikidata": "Q124030785",
+        "cuisine": "coffee_shop",
+        "name": "Janji Jiwa",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991134877,
+      "lat": -6.9171821,
+      "lon": 107.6087317,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Flash Coffee"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991137424,
+      "lat": -6.9158827,
+      "lon": 107.6090844,
+      "tags": {
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "diet:halal": "yes",
+        "name": "Korner"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991143423,
+      "lat": -6.9157469,
+      "lon": 107.6088571,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Shooters Pool & Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991143507,
+      "lat": -6.9181054,
+      "lon": 107.6095813,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Why Not?"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991144711,
+      "lat": -6.9205344,
+      "lon": 107.6098582,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Goedang Kopi Braga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991153715,
+      "lat": -6.9172487,
+      "lon": 107.608379,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Kopi Toko Djawa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991155141,
+      "lat": -6.9201483,
+      "lon": 107.6098461,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Jabarano Coffee"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991157736,
+      "lat": -6.9189781,
+      "lon": 107.6096597,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Suis Butcher"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991160314,
+      "lat": -6.9163094,
+      "lon": 107.6082294,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Bean Spot"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991160660,
+      "lat": -6.9208865,
+      "lon": 107.6058892,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Korner"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991168031,
+      "lat": -6.9170396,
+      "lon": 107.6086271,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Jiwa Toast"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991168673,
+      "lat": -6.9184282,
+      "lon": 107.6096812,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Warung Kopi Limarasa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991169399,
+      "lat": -6.9181387,
+      "lon": 107.6095866,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Freezh"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991172352,
+      "lat": -6.9167108,
+      "lon": 107.6090294,
+      "tags": {
+        "amenity": "cafe",
+        "name": "MyLoc Coffee"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991172536,
+      "lat": -6.9196038,
+      "lon": 107.6098227,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Korner"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991173995,
+      "lat": -6.9182265,
+      "lon": 107.6096222,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Gas Inc Coffee& Gelato",
+        "opening_hours": "Mo-Fr 07:00-22:00; Sa,Su 07:00-22:30"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11991184981,
+      "lat": -6.916796,
+      "lon": 107.6090569,
+      "tags": {
+        "amenity": "cafe",
+        "name": "18 Coffee & Brew"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843689353,
+      "lat": -6.9171857,
+      "lon": 107.609343,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:district": "Kota Bandung",
+        "addr:housenumber": "65",
+        "addr:neighbourhood": "Braga",
+        "addr:postcode": "40111",
+        "addr:province": "Jawa Barat",
+        "addr:street": "Jalan Braga",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Art Coffee",
+        "opening_hours": "Mo-Su 09:00-22:00",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843690500,
+      "lat": -6.9160496,
+      "lon": 107.6091452,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:district": "Coblog",
+        "addr:housenumber": "45",
+        "addr:neighbourhood": "Cipaganti",
+        "addr:postcode": "40131",
+        "addr:province": "Jawa Barat",
+        "addr:street": "Jalan Cihampelas",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Wiki Coffe",
+        "opening_hours": "Mo-Su 09:00-22:00",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843711959,
+      "lat": -6.9171712,
+      "lon": 107.6087343,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:district": "Sumur Bandung",
+        "addr:housenumber": "112",
+        "addr:neighbourhood": "Braga",
+        "addr:postcode": "40111",
+        "addr:province": "Jawa Barat",
+        "addr:street": "Jalan Asia Afrika",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "flash coffee",
+        "opening_hours": "Mo-Su 08:00-20:00",
+        "outdoor_seating": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843721485,
+      "lat": -6.9174913,
+      "lon": 107.6092602,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:district": "Kota Bandung",
+        "addr:neighbourhood": "Braga",
+        "addr:postcode": "40111",
+        "addr:province": "Jawa Barat",
+        "addr:street": "Jalan Braga",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "internet_access": "yes",
+        "name": "Kopi Toko Djawa",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "phone": "+62 822 1234 5678",
+        "website": "https://kopitokodjawa.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843737863,
+      "lat": -6.9163066,
+      "lon": 107.6082247,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:district": "Cibeunying Kidul",
+        "addr:housenumber": "225",
+        "addr:neighbourhood": "Cicadas",
+        "addr:postcode": "40282",
+        "addr:province": "Jawa Barat",
+        "addr:street": "Jalan Jenderal Ahmad Yani",
+        "addr:subdistrict": "Cibeunying Kidul",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Bean Spot Cafe",
+        "opening_hours": "Mo-Su 10:00-22:00",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13921209275,
+      "lat": -6.9194978,
+      "lon": 107.608165,
+      "tags": {
+        "addr:city": "Bandung",
+        "addr:housename": "Braga8",
+        "addr:postcode": "40111",
+        "addr:province": "Jawa Barat",
+        "addr:street": "Jalan Cikapundung no 55",
+        "amenity": "cafe",
+        "cuisine": "ice_cream;cake",
+        "name": "ICE CRIME - Ice Cream Store with Jail Experience",
+        "outdoor_seating": "yes",
+        "phone": "+62895350550060"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14423727571,
+      "lat": -6.912177,
+      "lon": 107.6106502,
+      "tags": {
+        "alt_name": "Indomaret Point",
+        "amenity": "cafe",
+        "brand": "Point Coffee",
+        "brand:wikidata": "Q124651558",
+        "cuisine": "coffee_shop",
+        "name": "Point Coffee",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 376628479,
+      "center": {
+        "lat": -6.9174741,
+        "lon": 107.6062333
+      },
+      "tags": {
+        "amenity": "cafe",
+        "building": "yes",
+        "cuisine": "coffee_bean_shop",
+        "name": "Kopi Aroma",
+        "smoking": "separated"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1211278517,
+      "center": {
+        "lat": -6.9213419,
+        "lon": 107.6099795
+      },
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Starbucks",
+        "brand:wikidata": "Q37158",
+        "cuisine": "coffee_shop",
+        "delivery": "no",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Starbucks",
+        "official_name": "Starbucks Coffee",
+        "opening_hours": "Mo-Fr 09:00-22:00; Sa 09:00-23:59; Su 09:00-23:00",
+        "operator": "PT Sari Coffee Indonesia",
+        "room": "shop",
+        "smoking": "no",
+        "takeaway": "yes",
+        "wheelchair": "limited"
+      }
+    }
+  ]
+}
